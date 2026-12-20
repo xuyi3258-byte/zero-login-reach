@@ -1,0 +1,40 @@
+name: 渠道失效
+description: 某个渠道查不了了（风控/接口变更/解析失败）
+title: "[渠道失效] "
+labels: ["channel-broken"]
+body:
+  - type: dropdown
+    id: channel
+    attributes:
+      label: 哪个渠道
+      options:
+        - bilibili-search
+        - youtube-search
+        - youtube-subs
+        - rss
+        - web
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: doctor 输出
+      description: 运行 python -m zero_login_reach doctor 后贴输出。注意脱敏，不要贴个人信息。
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 现象与已尝试
+      description: 报错原文、持续多久、是否已 update-check 并升级依赖、换网络是否恢复。
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已等待并降低频率重试（412/429 多为 IP 风控/限流，硬冲会加重）
+          required: true
+        - label: 输出已脱敏，不含个人信息与内部地址
+          required: true

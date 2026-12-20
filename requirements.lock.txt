@@ -1,0 +1,18 @@
+# 已实测版本（2026-12-20 四渠道验证通过）。需要完全复现时用本文件安装；
+# 日常建议用 requirements.txt 的兼容范围并定期 update-check。
+beautifulsoup4==4.15.0
+brotli==1.2.1
+certifi==2026.11.20
+charset-normalizer==3.5.3
+feedparser==6.0.14
+feedparser-sgmllib==2.1.0
+idna==3.22
+mutagen==1.48.1
+pycryptodomex==3.24.2
+requests==2.34.2
+soupsieve==4.1.6
+typing_extensions==4.16.0
+urllib3==2.8.1
+websockets==17.4
+yt-dlp==2026.12.12
+yt-dlp-ejs==0.9.0

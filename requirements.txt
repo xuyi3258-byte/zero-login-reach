@@ -1,0 +1,6 @@
+# 兼容范围（非死钉）。已测版本见 requirements.lock.txt。
+# yt-dlp 用日期版本号，YouTube 改版后旧版易失效，建议保持较新。
+yt-dlp>=2025.1.1
+requests>=2.31,<3
+feedparser>=6.0,<7
+beautifulsoup4>=4.12,<5

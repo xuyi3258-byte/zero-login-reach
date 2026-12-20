@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zero-login-reach"
+version = "0.2.0"
+description = "零登录只读公开信息检索：B站搜索 / YouTube 搜索与字幕 / RSS / 网页正文。无 Cookie、无登录、无 API key。"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "yt-dlp>=2025.1.1",
+    "requests>=2.31,<3",
+    "feedparser>=6.0,<7",
+    "beautifulsoup4>=4.12,<5",
+]
+
+[project.scripts]
+zero-login-reach = "zero_login_reach.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["zero_login_reach*"]
+
+[tool.setuptools.package-data]
+zero_login_reach = ["channels.json"]
