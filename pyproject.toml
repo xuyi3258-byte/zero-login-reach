@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zero-login-reach"
-version = "0.2.0"
+version = "0.2.1"
 description = "零登录只读公开信息检索：B站搜索 / YouTube 搜索与字幕 / RSS / 网页正文。无 Cookie、无登录、无 API key。"
 readme = "README.md"
 requires-python = ">=3.10"

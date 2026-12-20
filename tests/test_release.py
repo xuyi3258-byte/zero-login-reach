@@ -181,11 +181,13 @@ class TestYtdlpEnvIsolation(unittest.TestCase):
 
     def test_home_and_xdg_redirected(self):
         env = youtube.build_ytdlp_env(base=dict(self.BASE), home="/tmp/isolated")
-        self.assertEqual(env["HOME"], "/tmp/isolated")
-        self.assertEqual(env["XDG_CONFIG_HOME"], "/tmp/isolated/config")
-        self.assertEqual(env["XDG_CACHE_HOME"], "/tmp/isolated/cache")
-        self.assertEqual(env["USERPROFILE"], "/tmp/isolated")
-        self.assertEqual(env["APPDATA"], "/tmp/isolated/config")
+        # 路径分隔符随平台（Windows 是反斜杠），用 Path 比较不写死字符串
+        home = Path("/tmp/isolated")
+        self.assertEqual(Path(env["HOME"]), home)
+        self.assertEqual(Path(env["XDG_CONFIG_HOME"]), home / "config")
+        self.assertEqual(Path(env["XDG_CACHE_HOME"]), home / "cache")
+        self.assertEqual(Path(env["USERPROFILE"]), home)
+        self.assertEqual(Path(env["APPDATA"]), home / "config")
         self.assertNotIn("/home/someone", json.dumps(env))
 
     def test_run_ytdlp_uses_temp_home_and_cleans_up(self):
@@ -196,7 +198,7 @@ class TestYtdlpEnvIsolation(unittest.TestCase):
             stdout = ""
             stderr = ""
 
-        def fake_runner(cmd, capture_output, text, timeout, env):
+        def fake_runner(cmd, capture_output, text, timeout, env, **_kwargs):
             seen["cmd"] = cmd
             seen["env"] = env
             seen["home_exists_during"] = Path(env["HOME"]).is_dir()
@@ -222,7 +224,7 @@ class TestYtdlpEnvIsolation(unittest.TestCase):
             stdout = '{"title": "t", "id": "1", "channel": "c", "url": "u"}\n'
             stderr = ""
 
-        def fake_runner(cmd, capture_output, text, timeout, env):
+        def fake_runner(cmd, capture_output, text, timeout, env, **_kwargs):
             seen["cmd"] = cmd
             return Proc()
 

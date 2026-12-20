@@ -258,7 +258,9 @@ class TestStdioLoop(unittest.TestCase):
 
     def test_module_entrypoint_subprocess(self):
         """python -m zero_login_reach mcp 端到端冒烟（只握手+列工具，不打平台）。"""
-        env = {**os.environ, "ZLR_STATE_DIR": tempfile.mkdtemp()}
+        # PYTHONIOENCODING=cp1252 模拟 Windows 默认编码：中文协议 JSON 不能写崩
+        env = {**os.environ, "ZLR_STATE_DIR": tempfile.mkdtemp(),
+               "PYTHONIOENCODING": "cp1252"}
         requests = "\n".join([
             json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize",
                         "params": {"protocolVersion": "2024-11-05",
@@ -269,7 +271,7 @@ class TestStdioLoop(unittest.TestCase):
         ]) + "\n"
         proc = subprocess.run(
             [sys.executable, "-m", "zero_login_reach", "mcp"],
-            input=requests, capture_output=True, text=True,
+            input=requests, capture_output=True, text=True, encoding="utf-8",
             cwd=ROOT, env=env, timeout=30)
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         responses = [json.loads(line) for line in proc.stdout.splitlines()]

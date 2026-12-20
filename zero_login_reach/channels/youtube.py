@@ -91,7 +91,7 @@ def ytdlp_version() -> str | None:
     try:
         with _isolated_ytdlp_env() as env:
             proc = subprocess.run([exe, "--ignore-config", "--version"],
-                                  capture_output=True, text=True, timeout=30, env=env)
+                                  capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30, env=env)
     except (OSError, subprocess.TimeoutExpired):
         return None
     return proc.stdout.strip() or None
@@ -102,7 +102,7 @@ def node_version() -> str | None:
     if not exe:
         return None
     try:
-        proc = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=15)
+        proc = subprocess.run([exe, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15)
     except (OSError, subprocess.TimeoutExpired):
         return None
     return proc.stdout.strip() or None
@@ -117,7 +117,8 @@ def _run_ytdlp(args: list[str], timeout: float, runner=subprocess.run):
         cmd += ["--js-runtimes", "node"]
     cmd += args
     with _isolated_ytdlp_env() as env:
-        return runner(cmd, capture_output=True, text=True, timeout=timeout, env=env)
+        return runner(cmd, capture_output=True, text=True, encoding="utf-8",
+                      errors="replace", timeout=timeout, env=env)
 
 
 def _diagnose_stderr(stderr: str) -> str:

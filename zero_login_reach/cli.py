@@ -18,6 +18,7 @@ import argparse
 import json
 import sys
 
+from . import force_utf8_stdio
 from .channels import bilibili, feeds, youtube
 from .channels.base import run_channel
 from .config import ConfigError, channel_config, load_config
@@ -64,6 +65,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    force_utf8_stdio()  # Windows 默认编码写中文 JSON/帮助会崩，入口先强制 UTF-8
     args = build_parser().parse_args(argv)
     if args.cmd == "mcp":
         # MCP 模式 stdout 只出协议 JSON，配置加载/日志全走 mcp_server 内部（stderr）

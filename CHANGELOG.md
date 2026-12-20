@@ -3,6 +3,13 @@
 本项目遵循语义化版本。规则参数（channels.json）变更会在此注明，
 因为它可能改变渠道行为。升级前请先看这里——本工具不自动更新。
 
+## 0.2.1 - 2026-12-20
+
+- 修复 Windows 默认编码（cp1252）下 MCP/CLI 写中文 JSON 崩溃
+  （UnicodeEncodeError）：入口强制 stdin/stdout/stderr 为 UTF-8，
+  yt-dlp 子进程输出按 UTF-8 解码。规则参数未变。
+- 修复 Windows 上一条路径分隔符写死的离线测试断言。
+
 ## 0.2.0 - 2026-12-20
 
 首个公开发布版。

@@ -17,7 +17,7 @@ import json
 import re
 import sys
 
-from . import __version__
+from . import __version__, force_utf8_stdio
 from .channels import bilibili, feeds, youtube
 from .channels.base import run_channel
 from .config import channel_config, load_config
@@ -294,6 +294,7 @@ class _MethodNotFound(Exception):
 
 def serve(stdin=None, stdout=None, server: McpServer | None = None) -> int:
     """stdio 主循环：一行一条 JSON-RPC 消息，直到 EOF。返回退出码 0。"""
+    force_utf8_stdio()  # Windows cp1252 下中文协议 JSON 会写崩，先强制 UTF-8
     stdin = stdin if stdin is not None else sys.stdin
     stdout = stdout if stdout is not None else sys.stdout
     server = server if server is not None else McpServer()
